@@ -1,0 +1,274 @@
+.app {
+  --theme-color: #22c55e;
+  --theme-dark: #16a34a;
+  --theme-soft: #dbeafe;
+  --theme-ticket: #0f172a;
+  --theme-ticket-accent: #bfdbfe;
+  --theme-focus: rgba(37, 99, 235, 0.18);
+}
+
+.app {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.app.light {
+  color: #111827;
+}
+
+.app.dark {
+  --theme-color: #22c55e;
+  --theme-dark: #16a34a;
+  --theme-ticket-accent: #bbf7d0;
+  --theme-focus: rgba(34, 197, 94, 0.22);
+
+  color: #f8fafc;
+}
+
+.app.dark .intro h1,
+.app.dark .rsvp-form h2,
+.app.dark .rsvp-form label {
+  color: #f8fafc;
+}
+
+.app.dark .intro p {
+  color: #cbd5e1;
+}
+
+.app.dark .rsvp-form {
+  border-color: #334155;
+  background: #111827;
+}
+
+.app.dark .rsvp-form input,
+.app.dark .rsvp-form select,
+.app.dark .rsvp-form textarea {
+  border-color: #475569;
+  color: #f8fafc;
+  background: #020617;
+}
+
+.intro {
+  margin-bottom: 32px;
+}
+
+.intro-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--theme-color);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.theme-button {
+  border: 1px solid var(--theme-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--theme-color);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-button:hover {
+  color: #ffffff;
+  background: var(--theme-color);
+}
+
+.intro h1 {
+  max-width: 760px;
+  margin: 0 0 12px;
+  color: #111827;
+  font-size: 44px;
+  line-height: 1.05;
+}
+
+.intro p {
+  max-width: 640px;
+  color: #4b5563;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+  gap: 24px;
+  align-items: start;
+}
+
+.rsvp-form,
+.ticket-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+
+.rsvp-form h2,
+.ticket-card h2 {
+  margin: 0;
+  color: #111827;
+}
+
+.rsvp-form label {
+  display: grid;
+  gap: 6px;
+  color: #374151;
+  font-weight: 700;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: #111827;
+  background: #ffffff;
+  font: inherit;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  border-color: var(--theme-color);
+  outline: 3px solid var(--theme-focus);
+}
+
+.rsvp-form button {
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #ffffff;
+  background: var(--theme-color);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rsvp-form button:hover {
+  background: var(--theme-dark);
+}
+
+.error-message,
+.success-message {
+  margin: -6px 0 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.error-message {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.success-message {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.ticket-card {
+  padding: 24px;
+  color: #f8fafc;
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(34, 197, 94, 0.72)),
+    var(--theme-ticket);
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.ticket-label {
+  margin: 0;
+  color: var(--theme-ticket-accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ticket-top span {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.ticket-card h2 {
+  color: #ffffff;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.ticket-email {
+  margin: 8px 0 28px;
+  color: var(--theme-ticket-accent);
+}
+
+.ticket-detail {
+  display: grid;
+  gap: 4px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  padding: 16px 0;
+}
+
+.ticket-detail span {
+  color: var(--theme-ticket-accent);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.ticket-detail strong {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.empty-preview {
+  margin: 12px 0 0;
+  border-radius: 6px;
+  padding: 12px;
+  color: #111827;
+  background: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .app {
+    width: min(100% - 24px, 1120px);
+    padding: 28px 0;
+  }
+
+  .intro-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .intro h1 {
+    font-size: 34px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}

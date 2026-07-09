@@ -1,0 +1,283 @@
+.app {
+  min-height: 100vh;
+  padding: 36px;
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 138, 91, 0.2), transparent 28%),
+    radial-gradient(circle at 92% 4%, rgba(76, 201, 240, 0.24), transparent 30%),
+    linear-gradient(135deg, #111827, #18181b 55%, #0f172a);
+}
+
+.hero,
+.duel-grid {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 22px;
+  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  line-height: 0.95;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 1.55rem;
+}
+
+h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stats-bar span {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+}
+
+.duel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.playlist-card {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.26);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.playlist-card.sunset {
+  border-top: 5px solid #ff8a5b;
+}
+
+.playlist-card.midnight {
+  border-top: 5px solid #4cc9f0;
+}
+
+.playlist-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.playlist-card.winner {
+  box-shadow: 0 22px 70px rgba(250, 204, 21, 0.16);
+}
+
+.playlist-header,
+.song-card,
+.song-info,
+.song-title-row,
+.song-actions {
+  display: flex;
+  align-items: center;
+}
+
+.playlist-header {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.song-list {
+  display: grid;
+  gap: 12px;
+}
+
+.song-card {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.song-card:hover {
+  transform: scale(1.01);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.song-card.active {
+  border-color: #06d6a0;
+  background: rgba(6, 214, 160, 0.12);
+}
+
+.song-info {
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+}
+
+.song-info p {
+  margin-bottom: 5px;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.cover {
+  display: grid;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 8px;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 900;
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.28);
+}
+
+.song-title-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mood-badge,
+.playing-status,
+.favorite-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.mood-badge {
+  padding: 4px 8px;
+  color: #101114;
+  background: #ffd166;
+}
+
+.playing-status {
+  margin-right: 8px;
+  color: #06d6a0;
+}
+
+.favorite-status {
+  padding: 3px 8px;
+  color: #101114;
+  background: #fbbf24;
+}
+
+.song-actions {
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vote-badge {
+  min-width: 70px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.vote-badge strong,
+.vote-badge span {
+  display: block;
+}
+
+.vote-badge strong {
+  font-size: 1.25rem;
+}
+
+.vote-badge span {
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #f8fafc;
+  background: #334155;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #475569;
+}
+
+.vote-button {
+  color: #111827;
+  background: #facc15;
+}
+
+.vote-button:hover {
+  background: #fde047;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .app {
+    padding: 24px 14px;
+  }
+
+  .duel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .song-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .song-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

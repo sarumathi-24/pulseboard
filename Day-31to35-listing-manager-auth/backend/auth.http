@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:5000
+
+### 1. Signup User 3
+POST {{baseUrl}}/signup
+Content-Type: application/json
+
+{
+  "name": "Test Three",
+  "email": "test3@example.com",
+  "password": "test123"
+}
+
+### 2. Login User 3
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "test3@example.com",
+  "password": "test123"
+}
+
+### 3. User 3 creates saved listing
+POST {{baseUrl}}/saved-listings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImlhdCI6MTc4MjM2ODU2MCwiZXhwIjoxNzgyMzcyMTYwfQ.AEXS7Zi3B5AHE2taOJiPeuTTCtyp6cASo5BibzcV7-Q
+Content-Type: application/json
+
+{
+  "title": "User 3 Private Listing",
+  "location": "Chennai"
+}
+
+### 4. Login User 2
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "password": "test123"
+}
+
+### 5. User 2 tries to delete User 3 listing
+DELETE {{baseUrl}}/saved-listings/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTc4MjM2OTY2OCwiZXhwIjoxNzgyMzczMjY4fQ.Ob7cf9h2rEwf7QGn71wiJenr5JFWWuQ5mGYnL-2f-bE
+
+
+### Optional: wrong password test
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "password": "wrongpass"
+}
+### 6. User 2 tries to update User 3 listing
+PUT {{baseUrl}}/saved-listings/4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTc4MjM2OTY2OCwiZXhwIjoxNzgyMzczMjY4fQ.Ob7cf9h2rEwf7QGn71wiJenr5JFWWuQ5mGYnL-2f-bE
+Content-Type: application/json
+
+{
+  "title": "Hacked Title",
+  "location": "Not Allowed"
+}

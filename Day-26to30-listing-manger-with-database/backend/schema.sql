@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS student_details (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    dept VARCHAR(100) NOT NULL
+);
