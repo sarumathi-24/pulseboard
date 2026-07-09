@@ -191,9 +191,13 @@ app.put('/api/admin/rentals/:id', requireAuth, requireAdmin, async (req, res) =>
   res.json(result.rows[0])
 })
 
-app.delete('/api/admin/rentals/:id', requireAuth, requireAdmin, async (req, res) => {
-  await query('DELETE FROM rentals WHERE id = $1', [req.params.id])
-  res.json({ message: 'Rental deleted' })
+app.delete('/api/requests/:requestId', requireAuth, async (req, res) => {
+  await query(
+    'DELETE FROM requests WHERE id = $1 AND user_id = $2',
+    [req.params.requestId, req.user.id],
+  )
+
+  res.json({ message: 'Request removed' })
 })
 
 app.use((err, req, res, next) => {

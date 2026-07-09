@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import AdminPanel from './components/AdminPanel.jsx'
 import AppHeader from './components/AppHeader.jsx'
 import AuthForm from './components/AuthForm.jsx'
@@ -23,9 +23,16 @@ function App() {
   const [user, setUser] = useState(readSavedUser)
   const [token, setToken] = useState(() => localStorage.getItem('rentalScoutToken') || '')
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('info')
   const [authMode, setAuthMode] = useState('login')
   const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' })
   const [authLoading, setAuthLoading] = useState(false)
+  const [rentalsLoading, setRentalsLoading] = useState(false)
+  const [detailLoading, setDetailLoading] = useState(false)
+  const [dashboardLoading, setDashboardLoading] = useState(false)
+  const [favoriteLoading, setFavoriteLoading] = useState(false)
+  const [requestLoading, setRequestLoading] = useState(false)
+  const [removingRequestId, setRemovingRequestId] = useState(null)
   const [requestMessage, setRequestMessage] = useState('')
   const [favorites, setFavorites] = useState([])
   const [requests, setRequests] = useState([])
@@ -49,6 +56,11 @@ function App() {
     }
   }, [token])
 
+  function showMessage(text, type = 'info') {
+    setMessage(text)
+    setMessageType(type)
+  }
+
   async function api(path, options = {}) {
     const response = await fetch(`${API_URL}${path}`, {
       ...options,
@@ -70,11 +82,30 @@ function App() {
 
   async function loadRentals() {
     try {
+      setRentalsLoading(true)
       const data = await api('/rentals')
       setRentals(data)
-      setSelectedRental(data[0] || null)
+      if (data[0]) {
+        loadRentalDetail(data[0].id)
+      } else {
+        setSelectedRental(null)
+      }
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
+    } finally {
+      setRentalsLoading(false)
+    }
+  }
+
+  async function loadRentalDetail(id) {
+    try {
+      setDetailLoading(true)
+      const data = await api(`/rentals/${id}`)
+      setSelectedRental(data)
+    } catch (error) {
+      showMessage(error.message, 'error')
+    } finally {
+      setDetailLoading(false)
     }
   }
 
@@ -82,18 +113,18 @@ function App() {
     event.preventDefault()
 
     if (authMode === 'signup' && !authForm.name.trim()) {
-      setMessage('Name is required for signup')
+      showMessage('Name is required for signup', 'error')
       return
     }
 
     if (!authForm.email.trim() || !authForm.password.trim()) {
-      setMessage('Email and password are required')
+      showMessage('Email and password are required', 'error')
       return
     }
 
     try {
       setAuthLoading(true)
-      setMessage(authMode === 'login' ? 'Logging in...' : 'Creating account...')
+      showMessage(authMode === 'login' ? 'Logging in...' : 'Creating account...')
 
       const data = await api(`/auth/${authMode}`, {
         method: 'POST',
@@ -108,14 +139,15 @@ function App() {
       setToken(data.token)
       localStorage.setItem('rentalScoutUser', JSON.stringify(data.user))
       localStorage.setItem('rentalScoutToken', data.token)
-      setMessage(
+      showMessage(
         authMode === 'login'
           ? `Logged in as ${data.user.name}`
           : `Account created. Logged in as ${data.user.name}`,
+        'success',
       )
       setAuthForm({ name: '', email: '', password: '' })
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
     } finally {
       setAuthLoading(false)
     }
@@ -124,18 +156,21 @@ function App() {
   function changeAuthMode(nextMode) {
     setAuthMode(nextMode)
     setAuthForm({ name: '', email: '', password: '' })
-    setMessage(nextMode === 'login' ? 'Login with your account' : 'Create a new account')
+    showMessage(nextMode === 'login' ? 'Login with your account' : 'Create a new account')
   }
 
   async function saveFavorite() {
     if (!selectedRental) return
 
     try {
+      setFavoriteLoading(true)
       const data = await api(`/favorites/${selectedRental.id}`, { method: 'POST' })
-      setMessage(data.message)
+      showMessage(data.message, 'success')
       loadDashboard()
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
+    } finally {
+      setFavoriteLoading(false)
     }
   }
 
@@ -144,27 +179,52 @@ function App() {
 
     if (!selectedRental) return
 
+    if (!requestMessage.trim()) {
+      showMessage('Request message is required', 'error')
+      return
+    }
+
     try {
+      setRequestLoading(true)
       await api('/requests', {
         method: 'POST',
         body: JSON.stringify({
           rentalId: selectedRental.id,
-          message: requestMessage,
+          message: requestMessage.trim(),
         }),
       })
 
       setRequestMessage('')
-      setMessage('Request submitted')
+      showMessage('Request submitted', 'success')
       loadDashboard()
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
+    } finally {
+      setRequestLoading(false)
     }
   }
 
-  async function loadDashboard() {
-    if (!token) return
+  async function removeRequest(requestId) {
+    try {
+      setRemovingRequestId(requestId)
+      await api(`/requests/${requestId}`, { method: 'DELETE' })
+      showMessage('Request removed', 'success')
+      loadDashboard()
+    } catch (error) {
+      showMessage(error.message, 'error')
+    } finally {
+      setRemovingRequestId(null)
+    }
+  }
+
+  async function loadDashboard(showSuccess = false) {
+    if (!token) {
+      showMessage('Login required to view dashboard', 'error')
+      return
+    }
 
     try {
+      setDashboardLoading(true)
       const [favoriteData, requestData] = await Promise.all([
         api('/me/favorites'),
         api('/me/requests'),
@@ -172,8 +232,13 @@ function App() {
 
       setFavorites(favoriteData)
       setRequests(requestData)
+      if (showSuccess) {
+        showMessage('Dashboard refreshed', 'success')
+      }
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
+    } finally {
+      setDashboardLoading(false)
     }
   }
 
@@ -202,10 +267,10 @@ function App() {
         imageUrl: '',
       })
       setEditingRentalId(null)
-      setMessage(editingRentalId ? 'Rental updated' : 'Rental created')
+      showMessage(editingRentalId ? 'Rental updated' : 'Rental created', 'success')
       loadRentals()
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
     }
   }
 
@@ -224,10 +289,10 @@ function App() {
   async function deleteRental(id) {
     try {
       await api(`/admin/rentals/${id}`, { method: 'DELETE' })
-      setMessage('Rental deleted')
+      showMessage('Rental deleted', 'success')
       loadRentals()
     } catch (error) {
-      setMessage(error.message)
+      showMessage(error.message, 'error')
     }
   }
 
@@ -238,23 +303,27 @@ function App() {
     localStorage.removeItem('rentalScoutToken')
     setFavorites([])
     setRequests([])
-    setMessage('Logged out')
+    showMessage('Logged out', 'success')
   }
 
   return (
     <main>
       <AppHeader user={user} onLogout={logout} />
 
-      {message && <p className="notice">{message}</p>}
+      {message && <p className={`notice ${messageType}`}>{message}</p>}
 
       <section className="layout">
         <RentalList
           rentals={rentals}
           selectedRental={selectedRental}
-          onSelectRental={setSelectedRental}
+          loading={rentalsLoading}
+          onSelectRental={(rental) => loadRentalDetail(rental.id)}
         />
         <RentalDetail
           selectedRental={selectedRental}
+          loading={detailLoading}
+          favoriteLoading={favoriteLoading}
+          requestLoading={requestLoading}
           requestMessage={requestMessage}
           onRequestMessageChange={setRequestMessage}
           onSaveFavorite={saveFavorite}
@@ -272,7 +341,14 @@ function App() {
           onAuthFormChange={setAuthForm}
           onSubmit={handleAuth}
         />
-        <UserDashboard favorites={favorites} requests={requests} onRefresh={loadDashboard} />
+        <UserDashboard
+          favorites={favorites}
+          requests={requests}
+          loading={dashboardLoading}
+          removingRequestId={removingRequestId}
+          onRefresh={loadDashboard}
+          onRemoveRequest={removeRequest}
+        />
       </section>
 
       {user?.is_admin && (
@@ -291,3 +367,7 @@ function App() {
 }
 
 export default App
+
+
+
+

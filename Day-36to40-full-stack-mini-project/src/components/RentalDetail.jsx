@@ -1,5 +1,8 @@
-function RentalDetail({
+﻿function RentalDetail({
   selectedRental,
+  loading,
+  favoriteLoading,
+  requestLoading,
   requestMessage,
   onRequestMessageChange,
   onSaveFavorite,
@@ -8,7 +11,8 @@ function RentalDetail({
   return (
     <div className="panel detail-panel">
       <h2>Rental Detail</h2>
-      {selectedRental ? (
+      {loading ? <p className="muted">Loading rental detail...</p> : null}
+      {!loading && selectedRental ? (
         <>
           {selectedRental.image_url && (
             <img src={selectedRental.image_url} alt={selectedRental.title} />
@@ -20,7 +24,9 @@ function RentalDetail({
             {selectedRental.rent}
           </p>
           <div className="actions">
-            <button onClick={onSaveFavorite}>Save Favorite</button>
+            <button onClick={onSaveFavorite} disabled={favoriteLoading}>
+              {favoriteLoading ? 'Saving...' : 'Save Favorite'}
+            </button>
           </div>
           <form onSubmit={onSubmitRequest}>
             <textarea
@@ -28,12 +34,13 @@ function RentalDetail({
               value={requestMessage}
               onChange={(event) => onRequestMessageChange(event.target.value)}
             />
-            <button>Submit Request</button>
+            <button disabled={requestLoading}>
+              {requestLoading ? 'Submitting...' : 'Submit Request'}
+            </button>
           </form>
         </>
-      ) : (
-        <p>No rentals found.</p>
-      )}
+      ) : null}
+      {!loading && !selectedRental ? <p>No rental selected.</p> : null}
     </div>
   )
 }

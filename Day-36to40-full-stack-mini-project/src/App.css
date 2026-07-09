@@ -47,6 +47,22 @@ p {
   border-radius: 6px;
 }
 
+.notice.success {
+  background: #ecfdf3;
+  border-color: #abefc6;
+  color: #067647;
+}
+
+.notice.error {
+  background: #fef3f2;
+  border-color: #fecdca;
+  color: #b42318;
+}
+
+.muted {
+  color: #667085;
+}
+
 .layout {
   align-items: flex-start;
   margin: 18px 0;
@@ -156,4 +172,5 @@ form button,
     grid-template-columns: 1fr;
   }
 }
+
 
